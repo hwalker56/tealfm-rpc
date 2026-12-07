@@ -1,6 +1,6 @@
 import traceback
 from time import sleep
-
+import datetime
 import requests
 from atproto import Client as ATPClient
 from pypresence import Presence, ActivityType
@@ -20,6 +20,12 @@ def get_playing_track(did: str) -> dict:
     )
 
     result = dict(status_record.value)
+
+    expiry = result.get("expiry", datetime.datetime.fromtimestamp(0, datetime.timezone.utc).isoformat())
+    parsed_expiry = datetime.datetime.fromisoformat(expiry)
+    if parsed_expiry < datetime.datetime.now(datetime.timezone.utc):
+        return {}
+
     item = dict(result.get("item", {}))
     return item
 
@@ -39,10 +45,12 @@ def get_album_art_url(query: str) -> str:
 def main():
     track_dict = get_playing_track(config.did)
     if not track_dict:
+        RPC.clear()
         return
 
     track = track_dict.get("trackName", "")
     if not track:
+        RPC.clear()
         return
 
     album = track_dict.get("releaseName", "")
