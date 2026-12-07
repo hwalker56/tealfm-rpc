@@ -51,13 +51,13 @@ def main():
     search_query = ""
     main_artist = ""
     if not artists and album:
-        search_query = f"{track} - {album}"
+        search_query = album
     elif artists and album:
         main_artist = dict(artists[0]).get("artistName", "")
         if main_artist:
-            search_query = f"{track} - {album} - {main_artist}"
+            search_query = f"{album} - {main_artist}"
         else:
-            search_query = f"{track} - {album}"
+            search_query = album
 
     album_art_url = ""
     if search_query:
