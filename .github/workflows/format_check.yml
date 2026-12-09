@@ -12,4 +12,4 @@ jobs:
       - uses: actions/checkout@v7
       - uses: psf/black@stable
         with:
-          options: "--check --diff --extend-exclude '/(ui)/"
+          options: "--check --diff --extend-exclude '/(ui)/'"
