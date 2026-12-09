@@ -1,10 +1,6 @@
 name: Code formatting check
 on: [push, pull_request]
 
-defaults:
-  run:
-    working-directory: ./gui
-
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -13,3 +9,4 @@ jobs:
       - uses: psf/black@stable
         with:
           options: "--check --diff --extend-exclude '/(ui)/'"
+          src: "./gui"
