@@ -6,7 +6,6 @@ param(
 
 $buildProject = {
     Write-Host "Building teal.rpc..."
-    pyside6-project build pyproject.toml
 
     $argsArray = $additional_args -split " "
 
