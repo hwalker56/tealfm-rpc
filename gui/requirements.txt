@@ -1,0 +1,6 @@
+atproto>=0.0.75
+pypresence>=4.6.2
+requests>=2.34.2
+PySide6~=6.12.0
+nuitka~=4.4.0
+imageio>=2.38.2

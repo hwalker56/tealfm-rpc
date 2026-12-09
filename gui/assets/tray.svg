@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 270.93333 270.93333"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="tray.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.4364323"
+     inkscape:cx="645.00268"
+     inkscape:cy="606.05047"
+     inkscape:window-width="1470"
+     inkscape:window-height="830"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g1"
+       style="fill:#000000"
+       transform="matrix(1.3984411,0,0,1.3984411,-120.94751,-65.370052)">
+      <circle
+         style="fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0.0477533;stroke-opacity:0"
+         id="path1-0"
+         cx="105.80419"
+         cy="167.35391"
+         r="9.7365685" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:120.131px;font-family:'DM Sans';-inkscape-font-specification:'DM Sans Semi-Bold';writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:10.0109;stroke-opacity:0"
+         x="123.36151"
+         y="156.4021"
+         id="text2-9"><tspan
+           sodipodi:role="line"
+           id="tspan2-0"
+           style="font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Crimson Pro';-inkscape-font-specification:'Crimson Pro Italic';fill:#000000;fill-opacity:1;stroke-width:10.0109"
+           x="123.36151"
+           y="156.4021">rpc</tspan></text>
+    </g>
+  </g>
+</svg>
