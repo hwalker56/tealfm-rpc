@@ -10,14 +10,16 @@ from typing import Any
 
 def get_config_file() -> pathlib.Path:
     if platform.system() == "Windows":
-        config_dir = pathlib.Path(os.environ.get('APPDATA'), "teal.rpc")
+        config_dir = pathlib.Path(os.environ.get("APPDATA"), "teal.rpc")
     elif platform.system() == "Darwin":
-        config_dir = pathlib.Path(os.environ['HOME'], "Library", "Application Support", "teal.rpc")
+        config_dir = pathlib.Path(
+            os.environ["HOME"], "Library", "Application Support", "teal.rpc"
+        )
     else:
-        if os.environ.get('XDG_CONFIG_HOME'):
-            config_dir = pathlib.Path(os.environ.get('XDG_CONFIG_HOME'), "teal.rpc")
+        if os.environ.get("XDG_CONFIG_HOME"):
+            config_dir = pathlib.Path(os.environ.get("XDG_CONFIG_HOME"), "teal.rpc")
         else:
-            config_dir = pathlib.Path(os.environ['HOME'], ".config", "teal.rpc")
+            config_dir = pathlib.Path(os.environ["HOME"], ".config", "teal.rpc")
     config_dir.mkdir(exist_ok=True, parents=True)
     return config_dir.joinpath("config.json")
 

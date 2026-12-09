@@ -6,10 +6,10 @@ from PySide6.QtCore import QObject, QTimer
 from atproto_client import Client as ATPClient
 from pypresence import Presence, ActivityType
 
-
 headers = {
     "user-agent": "tealfm-rpc",
 }
+
 
 def get_playing_track(did: str, atp_client: ATPClient) -> dict:
     status_record = atp_client.com.atproto.repo.get_record(
@@ -22,7 +22,9 @@ def get_playing_track(did: str, atp_client: ATPClient) -> dict:
 
     result = dict(status_record.value)
 
-    expiry = result.get("expiry", datetime.datetime.fromtimestamp(0, datetime.timezone.utc).isoformat())
+    expiry = result.get(
+        "expiry", datetime.datetime.fromtimestamp(0, datetime.timezone.utc).isoformat()
+    )
     parsed_expiry = datetime.datetime.fromisoformat(expiry)
     if parsed_expiry < datetime.datetime.now(datetime.timezone.utc):
         return {}
@@ -30,8 +32,11 @@ def get_playing_track(did: str, atp_client: ATPClient) -> dict:
     item = dict(result.get("item", {}))
     return item
 
+
 def get_album_art_url(query: str) -> str:
-    resp = requests.get(f"https://api.deezer.com/search/album?q={query}", headers=headers)
+    resp = requests.get(
+        f"https://api.deezer.com/search/album?q={query}", headers=headers
+    )
     resp.raise_for_status()
 
     resp_dict = resp.json()
@@ -42,6 +47,7 @@ def get_album_art_url(query: str) -> str:
     top_result = dict(data[0])
 
     return top_result.get("cover_xl", "")
+
 
 class RPCWorker(QObject):
     did: str
@@ -83,7 +89,7 @@ class RPCWorker(QObject):
         elif artists and album:
             main_artist = dict(artists[0]).get("artistName", "")
             if main_artist:
-               search_query = f"{album} - {main_artist}"
+                search_query = f"{album} - {main_artist}"
             else:
                 search_query = album
 

@@ -22,7 +22,13 @@
 from PySide6.QtCore import QThread
 from atproto import Client as ATPClient, IdResolver
 from PySide6.QtGui import QIcon, QAction
-from PySide6.QtWidgets import QApplication, QSystemTrayIcon, QMenu, QMainWindow, QMessageBox
+from PySide6.QtWidgets import (
+    QApplication,
+    QSystemTrayIcon,
+    QMenu,
+    QMainWindow,
+    QMessageBox,
+)
 
 from rpc import RPCWorker
 from ui.tealfm_rpc import Ui_MainWindow
@@ -50,15 +56,19 @@ tray = QSystemTrayIcon()
 tray.setIcon(tray_icon)
 tray.setVisible(True)
 
+
 class MainWindow(QMainWindow):
     rpc_thread: QThread | None = None
     rpc_worker: RPCWorker | None = None
+
     def __init__(self):
         super(MainWindow, self).__init__()
 
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        self.setWindowIcon(QIcon(file_path.joinpath("assets/icon.png").resolve().as_posix()))
+        self.setWindowIcon(
+            QIcon(file_path.joinpath("assets/icon.png").resolve().as_posix())
+        )
 
         self.ui.saveButton.clicked.connect(self.update_settings)
 
@@ -78,11 +88,13 @@ class MainWindow(QMainWindow):
         handle = handle_input
         interval = self.ui.intervalEntry.value()
 
-        config.save_config({
-            "did": did,
-            "handle": handle,
-            "interval": interval,
-        })
+        config.save_config(
+            {
+                "did": did,
+                "handle": handle,
+                "interval": interval,
+            }
+        )
 
         if self.rpc_thread and self.rpc_worker:
             self.stop_rpc()
