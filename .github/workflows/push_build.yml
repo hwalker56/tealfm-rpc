@@ -1,13 +1,17 @@
 # Using code with permission from ".github/workflows/python-build.yml" from NUSGet by NinjaCheetah
 # https://github.com/NinjaCheetah/NUSGet
 
-name: Build Linker
+name: Build teal.rpc
 
 on:
   [push, pull_request]
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: ./gui
 
 jobs:
   build-linux-x64:
