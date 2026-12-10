@@ -192,7 +192,7 @@ jobs:
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: uk.harrywalker.tealfm-rpc.flatpak
-          manifest-path: flatpak/uk.harrywalker.tealfm-rpc.json
+          manifest-path: ./gui/flatpak/uk.harrywalker.tealfm-rpc.json
           cache-key: flatpak-builder-${{ github.sha }}
           arch: ${{ matrix.variant.arch }}
           verbose: true

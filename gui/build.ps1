@@ -10,12 +10,12 @@ $buildProject = {
     $argsArray = $additional_args -split " "
 
 
-    python -m nuitka --show-progress --assume-yes-for-downloads @argsArray teal.rpc.py
+    python -m nuitka --show-progress --assume-yes-for-downloads --python-flag="-m" @argsArray src/tealfm-rpc
 }
 
 $cleanBuild = {
     Write-Host "Cleaning..."
-    Remove-Item -Recurse -Force teal.rpc.exe, ./teal.rpc.build/, ./teal.rpc.dist/, ./teal.rpc.onefile-build/
+    Remove-Item -Recurse -Force teal.rpc.exe, ./tealfm-rpc.build/, ./tealfm-rpc.dist/, ./tealfm-rpc.onefile-build/
 }
 
 switch ($Task.ToLower()) {
