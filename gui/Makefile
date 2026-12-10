@@ -6,6 +6,6 @@ all:
 
 clean:
 	rm teal.rpc
-	rm -rd tealfm-rpc.build/
-	rm -rd tealfm-rpc.dist/
-	rm -rd tealfm-rpc.onefile-build/
+	rm -rd tealfm_rpc.build/
+	rm -rd tealfm_rpc.dist/
+	rm -rd tealfm_rpc.onefile-build/
