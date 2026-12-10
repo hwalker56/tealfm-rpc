@@ -1,0 +1,23 @@
+[project]
+name = "teal.rpc"
+version = "1.0.0"
+dependencies = [
+    "atproto",
+    "pypresence",
+    "requests"
+]
+requires-python = ">= 3.13"
+license-files = ["LICENSE"]
+
+[project.scripts]
+tealfm-rpc = "tealfm_rpc.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tealfm_rpc = ["**/*.png"]
+
+[build-system]
+requires = ["setuptools >= 84.2.1"]
+build-backend = "setuptools.build_meta"

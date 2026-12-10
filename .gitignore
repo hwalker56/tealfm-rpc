@@ -3,8 +3,14 @@
 /.idea/
 __pycache__/
 .DS_Store
-/gui/teal.rpc.app
-/gui/teal.rpc.build
-/gui/teal.rpc.dist
+/gui/teal.rpc.app/
+/gui/tealfm_rpc.onefile-build/
+/gui/tealfm_rpc.build/
+/gui/tealfm_rpc.dist/
 /gui/teal.rpc.exe
 /gui/teal.rpc
+/gui/flatpak/flatpak-build-dir/
+/gui/flatpak/.flatpak-builder/
+/gui/flatpak/flatpak-pip-generator.py
+/gui/src/teal.rpc.egg-info/
+/gui/build/

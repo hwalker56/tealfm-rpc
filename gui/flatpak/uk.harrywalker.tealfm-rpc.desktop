@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+
+Name=teal.rpc
+Comment=Display your current track from teal.fm as your Discord rich presence
+Categories=Utility;Qt;
+
+Icon=uk.harrywalker.tealfm-rpc
+Exec=tealfm-rpc-flatpak
+Terminal=false

@@ -10,6 +10,7 @@
 #    nuitka-project: --windows-console-mode=disable
 # nuitka-project-if: {OS} in ("Linux", "FreeBSD", "OpenBSD"):
 #    nuitka-project: --onefile
+import platform
 
 # These are standard options that are needed on all platforms.
 # nuitka-project: --include-data-file={MAIN_DIRECTORY}/assets/*.png=assets/
@@ -21,7 +22,7 @@
 
 from PySide6.QtCore import QThread
 from atproto import Client as ATPClient, IdResolver
-from PySide6.QtGui import QIcon, QAction
+from PySide6.QtGui import QIcon, QAction, QGuiApplication, Qt
 from PySide6.QtWidgets import (
     QApplication,
     QSystemTrayIcon,
@@ -30,9 +31,9 @@ from PySide6.QtWidgets import (
     QMessageBox,
 )
 
-from rpc import RPCWorker
-from ui.tealfm_rpc import Ui_MainWindow
-import config
+from tealfm_rpc.modules.rpc import RPCWorker
+from tealfm_rpc.ui.tealfm_rpc import Ui_MainWindow
+from tealfm_rpc.modules import config
 import pathlib
 
 file_path = pathlib.Path(__file__).parent
@@ -45,16 +46,6 @@ did_resolver = IdResolver()
 did = ""
 handle = ""
 interval = -1
-
-app = QApplication()
-app.setQuitOnLastWindowClosed(False)
-
-tray_icon = QIcon(file_path.joinpath("assets/tray.png").resolve().as_posix())
-tray_icon.setIsMask(True)
-
-tray = QSystemTrayIcon()
-tray.setIcon(tray_icon)
-tray.setVisible(True)
 
 
 class MainWindow(QMainWindow):
@@ -130,39 +121,77 @@ class MainWindow(QMainWindow):
         thread.wait()
 
 
-window = MainWindow()
-menu = QMenu()
+class TrayIcon(QSystemTrayIcon):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        tray_icon = QIcon(file_path.joinpath("assets/tray.png").resolve().as_posix())
+        if platform.system() == "Darwin":
+            tray_icon.setIsMask(True)
+        else:
+            theme = QGuiApplication.styleHints().colorScheme()
+            if theme == Qt.ColorScheme.Dark:
+                tray_icon = QIcon(file_path.joinpath("assets/tray-dark.png").as_posix())
 
-action = QAction("Settings")
-action.triggered.connect(window.show)
-action.triggered.connect(window.raise_)
-action.triggered.connect(window.activateWindow)
-menu.addAction(action)
+        self.setIcon(tray_icon)
+        self.setVisible(True)
 
-quit_action = QAction("Quit")
-quit_action.triggered.connect(window.stop_rpc)
-quit_action.triggered.connect(app.quit)
-menu.addAction(quit_action)
+    def update_icon(self):
+        if platform.system() == "Darwin":
+            return
 
-tray.setContextMenu(menu)
+        theme = QGuiApplication.styleHints().colorScheme()
+        tray_icon = QIcon(file_path.joinpath("assets/tray.png").resolve().as_posix())
+        if theme == Qt.ColorScheme.Dark:
+            tray_icon = QIcon(file_path.joinpath("assets/tray-dark.png").as_posix())
 
-try:
-    settings = config.read_config()
-except:
-    # If we can't read config (first run, invalid JSON, etc), show the settings window.
-    settings = {}
-    window.show()
-else:
+        self.setIcon(tray_icon)
+
+
+def main():
+    global did, handle, interval
+    app = QApplication()
+    app.setQuitOnLastWindowClosed(False)
+
+    tray = TrayIcon()
+
+    QGuiApplication.styleHints().colorSchemeChanged.connect(tray.update_icon)
+
+    window = MainWindow()
+    menu = QMenu()
+
+    action = QAction("Settings")
+    action.triggered.connect(window.show)
+    action.triggered.connect(window.raise_)
+    action.triggered.connect(window.activateWindow)
+    menu.addAction(action)
+
+    quit_action = QAction("Quit")
+    quit_action.triggered.connect(window.stop_rpc)
+    quit_action.triggered.connect(app.quit)
+    menu.addAction(quit_action)
+
+    tray.setContextMenu(menu)
+
     try:
-        did = settings["did"]
-        handle = settings["handle"]
-        interval = settings["interval"]
-    except KeyError:
+        settings = config.read_config()
+    except:
+        # If we can't read config (first run, invalid JSON, etc), show the settings window.
+        settings = {}
         window.show()
     else:
-        if not did_resolver.did.resolve(did) or interval < 0:
+        try:
+            did = settings["did"]
+            handle = settings["handle"]
+            interval = settings["interval"]
+        except KeyError:
             window.show()
         else:
-            window.load_settings()
+            if not did_resolver.did.resolve(did) or interval < 0:
+                window.show()
+            else:
+                window.load_settings()
 
-app.exec()
+    app.exec()
+
+if __name__ == "__main__":
+    main()

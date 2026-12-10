@@ -147,7 +147,7 @@ jobs:
     - name: Build Package
       run: .\Build.ps1 -additional_args "--onefile"
     - name: Upload Onefile Package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         path: .\gui\teal.rpc.exe
         name: teal.rpc-Windows-onefile-x64
@@ -173,3 +173,26 @@ jobs:
       with:
         path: .\gui\teal.rpc.dist
         name: teal.rpc-Windows-x64
+
+  flatpak:
+    name: "Flatpak"
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
+      options: --privileged
+    strategy:
+      matrix:
+        variant:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.variant.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: uk.harrywalker.tealfm-rpc.flatpak
+          manifest-path: flatpak/uk.harrywalker.tealfm-rpc.json
+          cache-key: flatpak-builder-${{ github.sha }}
+          arch: ${{ matrix.variant.arch }}
+          verbose: true
