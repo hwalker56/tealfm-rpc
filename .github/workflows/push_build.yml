@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install ccache for Nuitka
       run: |
         sudo apt update && \
         sudo apt install -y ccache patchelf
     - name: Set up Python 3.13
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install Dependencies
@@ -38,11 +38,11 @@ jobs:
       run: |
         mv teal.rpc ~/teal.rpc
         cd ~
-        tar cvf teal.rpc.tar teal.rpc
+        tar czvf teal.rpc.tar.gz teal.rpc
     - name: Upload Package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        path: ~/teal.rpc.tar
+        path: ~/teal.rpc.tar.gz
         name: teal.rpc-Linux-x64
     
   build-linux-arm64:
@@ -50,13 +50,13 @@ jobs:
     runs-on: ubuntu-24.04-arm
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install ccache for Nuitka
       run: |
         sudo apt update && \
         sudo apt install -y ccache patchelf
     - name: Set up Python 3.13
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install Dependencies
@@ -69,11 +69,11 @@ jobs:
       run: |
         mv teal.rpc ~/teal.rpc
         cd ~
-        tar cvf teal.rpc.tar teal.rpc
+        tar czvf teal.rpc.tar.gz teal.rpc
     - name: Upload Package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        path: ~/teal.rpc.tar
+        path: ~/teal.rpc.tar.gz
         name: teal.rpc-Linux-arm64
 
   build-macos-x64:
@@ -81,9 +81,9 @@ jobs:
     runs-on: macos-15-intel
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install Dependencies
@@ -96,11 +96,11 @@ jobs:
         run: |
           mv teal.rpc.app ~/teal.rpc.app
           cd ~
-          tar cvf teal.rpc.tar teal.rpc.app
+          tar czvf teal.rpc.tar.gz teal.rpc.app
       - name: Upload Package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          path: ~/teal.rpc.tar
+          path: ~/teal.rpc.tar.gz
           name: teal.rpc-macOS-x64
 
   build-macos-arm64:
@@ -108,9 +108,9 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install Dependencies
@@ -123,11 +123,11 @@ jobs:
         run: |
           mv teal.rpc.app ~/teal.rpc.app
           cd ~
-          tar cvf teal.rpc.tar teal.rpc.app
+          tar czvf teal.rpc.tar.gz teal.rpc.app
       - name: Upload Package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          path: ~/teal.rpc.tar
+          path: ~/teal.rpc.tar.gz
           name: teal.rpc-macOS-arm64
 
   build-windows-onefile-x64:
@@ -135,11 +135,9 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Enable Developer Command Prompt
-      uses: ilammy/msvc-dev-cmd@v1.13.0
+    - uses: actions/checkout@v7
     - name: Set up Python 3.13
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install Dependencies
@@ -151,7 +149,7 @@ jobs:
     - name: Upload Onefile Package
       uses: actions/upload-artifact@v4
       with:
-        path: .\teal.rpc.exe
+        path: .\gui\teal.rpc.exe
         name: teal.rpc-Windows-onefile-x64
 
   build-windows-x64:
@@ -159,11 +157,9 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Enable Developer Command Prompt
-      uses: ilammy/msvc-dev-cmd@v1.13.0
+    - uses: actions/checkout@v7
     - name: Set up Python 3.13
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install Dependencies
@@ -173,7 +169,7 @@ jobs:
     - name: Build Package
       run: .\Build.ps1
     - name: Upload Standalone Package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        path: .\teal.rpc.dist
+        path: .\gui\teal.rpc.dist
         name: teal.rpc-Windows-x64
