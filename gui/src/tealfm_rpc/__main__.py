@@ -10,7 +10,6 @@
 #    nuitka-project: --windows-console-mode=disable
 # nuitka-project-if: {OS} in ("Linux", "FreeBSD", "OpenBSD"):
 #    nuitka-project: --onefile
-import platform
 
 # These are standard options that are needed on all platforms.
 # nuitka-project: --include-data-file={MAIN_DIRECTORY}/assets/*.png=assets/
@@ -35,6 +34,7 @@ from tealfm_rpc.modules.rpc import RPCWorker
 from tealfm_rpc.ui.tealfm_rpc import Ui_MainWindow
 from tealfm_rpc.modules import config
 import pathlib
+import platform
 
 file_path = pathlib.Path(__file__).parent
 
@@ -192,6 +192,7 @@ def main():
                 window.load_settings()
 
     app.exec()
+
 
 if __name__ == "__main__":
     main()
