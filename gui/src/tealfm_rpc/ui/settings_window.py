@@ -64,7 +64,7 @@ class Ui_MainWindow(object):
         self.intervalEntry.setObjectName(u"intervalEntry")
         self.intervalEntry.setMinimumSize(QSize(0, 25))
         self.intervalEntry.setMaximumSize(QSize(16777215, 16777215))
-        self.intervalEntry.setMinimum(5)
+        self.intervalEntry.setMinimum(15)
         self.intervalEntry.setMaximum(99999)
 
         self.verticalLayout.addWidget(self.intervalEntry)
