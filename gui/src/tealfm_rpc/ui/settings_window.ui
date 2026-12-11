@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>tealfm-rpc - Settings</string>
+   <string>teal.rpc - Settings</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QWidget" name="layoutWidget">

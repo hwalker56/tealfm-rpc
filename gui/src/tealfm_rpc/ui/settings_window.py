@@ -83,7 +83,7 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"tealfm-rpc - Settings", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"teal.rpc - Settings", None))
         self.handleLabel.setText(QCoreApplication.translate("MainWindow", u"ATProto handle:", None))
         self.handleEntry.setPlaceholderText(QCoreApplication.translate("MainWindow", u"alice.bsky.social", None))
         self.intervalLabel.setText(QCoreApplication.translate("MainWindow", u"Refresh interval (seconds):", None))
