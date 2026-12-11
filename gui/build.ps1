@@ -10,7 +10,7 @@ $buildProject = {
     $argsArray = $additional_args -split " "
 
 
-    python -m nuitka --show-progress --assume-yes-for-downloads --python-flag="-m" @argsArray src/tealfm_rpc
+    python -m nuitka --show-progress --assume-yes-for-downloads --python-flag="-m" @argsArray src/tealfm_rpc -o teal.rpc
 }
 
 $cleanBuild = {
