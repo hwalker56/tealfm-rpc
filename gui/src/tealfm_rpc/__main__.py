@@ -38,7 +38,10 @@ import pathlib
 import platform
 import traceback
 
-file_path = pathlib.Path(__file__).parents[1]
+file_path = pathlib.Path(__file__).parent
+if "__compiled__" in globals():
+    # Path to assets directory is slightly different in Nuitka builds
+    file_path = file_path.parent
 
 # Create ATProto client
 atp_client = ATPClient()
