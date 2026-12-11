@@ -207,7 +207,6 @@ def main():
         settings = config.read_config()
     except:
         # If we can't read config (first run, invalid JSON, etc), show the settings window.
-        settings = {}
         window.show()
     else:
         try:
@@ -217,7 +216,12 @@ def main():
         except KeyError:
             window.show()
         else:
-            if not did_resolver.did.resolve(did) or interval < 0:
+            if not did_resolver.did.resolve(did) or interval < 15:
+                QMessageBox.information(
+                    window,
+                    "Invalid settings detected!",
+                    "Some of your saved settings are invalid.",
+                )
                 window.show()
             else:
                 window.load_settings()
