@@ -29,9 +29,10 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
 )
+from pypresence import Presence
 
 from tealfm_rpc.modules.rpc import RPCWorker
-from tealfm_rpc.ui.tealfm_rpc import Ui_MainWindow
+from tealfm_rpc.ui.settings_window import Ui_MainWindow
 from tealfm_rpc.modules import config
 import pathlib
 import platform
@@ -65,7 +66,7 @@ class MainWindow(QMainWindow):
 
     def update_settings(self):
         global did, handle, interval
-        handle_input = self.ui.handleEntry.toPlainText()
+        handle_input = self.ui.handleEntry.text()
         did_input = did_resolver.handle.resolve(handle_input)
         if not did_input:
             QMessageBox.warning(
@@ -92,9 +93,11 @@ class MainWindow(QMainWindow):
 
         self.start_rpc()
 
+        self.hide()
+
     def load_settings(self):
         global handle, interval
-        self.ui.handleEntry.setPlainText(handle)
+        self.ui.handleEntry.setText(handle)
         self.ui.intervalEntry.setValue(interval)
 
         self.start_rpc()

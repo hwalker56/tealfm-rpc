@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'tealfm-rpccuaHUa.ui'
+## Form generated from reading UI file 'settings_windowybFgqG.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.12.1
 ##
@@ -15,8 +15,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QLabel, QLayout, QMainWindow,
-    QPlainTextEdit, QPushButton, QSizePolicy, QSpinBox,
+from PySide6.QtWidgets import (QApplication, QLabel, QLayout, QLineEdit,
+    QMainWindow, QPushButton, QSizePolicy, QSpinBox,
     QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
@@ -35,7 +35,7 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName(u"centralwidget")
         self.layoutWidget = QWidget(self.centralwidget)
         self.layoutWidget.setObjectName(u"layoutWidget")
-        self.layoutWidget.setGeometry(QRect(20, 10, 258, 156))
+        self.layoutWidget.setGeometry(QRect(20, 10, 258, 131))
         self.verticalLayout = QVBoxLayout(self.layoutWidget)
 #ifndef Q_OS_MACOS
         self.verticalLayout.setSpacing(-1)
@@ -49,10 +49,8 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addWidget(self.handleLabel)
 
-        self.handleEntry = QPlainTextEdit(self.layoutWidget)
+        self.handleEntry = QLineEdit(self.layoutWidget)
         self.handleEntry.setObjectName(u"handleEntry")
-        self.handleEntry.setMinimumSize(QSize(0, 30))
-        self.handleEntry.setMaximumSize(QSize(16777215, 16777215))
 
         self.verticalLayout.addWidget(self.handleEntry)
 
@@ -87,7 +85,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"tealfm-rpc - Settings", None))
         self.handleLabel.setText(QCoreApplication.translate("MainWindow", u"ATProto handle:", None))
-        self.handleEntry.setPlainText("")
         self.handleEntry.setPlaceholderText(QCoreApplication.translate("MainWindow", u"alice.bsky.social", None))
         self.intervalLabel.setText(QCoreApplication.translate("MainWindow", u"Refresh interval (seconds):", None))
         self.saveButton.setText(QCoreApplication.translate("MainWindow", u"Save", None))
