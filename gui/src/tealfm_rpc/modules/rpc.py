@@ -121,6 +121,7 @@ class RPCWorker(QObject):
                 state=main_artist if main_artist else "Unknown Artist",
                 large_image=album_art_url,
                 large_text=album if album else "Unknown Album",
+                buttons=[{"label": "teal.fm Profile", "url": f"https://teal.fm/profile/{self.did}"}],
             )
         else:
             self.rpc.update(
@@ -129,4 +130,5 @@ class RPCWorker(QObject):
                 details=track if track else "Unknown Track",
                 state=main_artist if main_artist else "Unknown Artist",
                 large_text=album if album else "Unknown Album",
+                buttons=[{"label": "teal.fm Profile", "url": f"https://teal.fm/profile/{self.did}"}],
             )
