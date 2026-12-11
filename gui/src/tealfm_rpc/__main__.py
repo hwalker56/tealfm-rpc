@@ -36,6 +36,7 @@ from tealfm_rpc.ui.settings_window import Ui_MainWindow
 from tealfm_rpc.modules import config
 import pathlib
 import platform
+import traceback
 
 file_path = pathlib.Path(__file__).parent
 
@@ -107,8 +108,23 @@ class MainWindow(QMainWindow):
         self.rpc_thread = QThread()
         self.rpc_worker = RPCWorker(interval, did, atp_client)
 
+        try:
+            rpc = Presence("1579285780591935648")
+            rpc.connect()
+        except:
+            QMessageBox.critical(
+                self,
+                "Failed to connect to Discord client",
+                f"""teal.rpc failed to connect to your Discord client.
+
+{traceback.format_exc()}""",
+            )
+            exit(1)
+
+        self.rpc_worker.rpc = rpc
+
         self.rpc_worker.moveToThread(self.rpc_thread)
-        self.rpc_thread.started.connect(self.rpc_worker.update_rpc)
+        self.rpc_worker.error.connect(self.handle_error)
 
         self.rpc_thread.start()
 
@@ -122,6 +138,15 @@ class MainWindow(QMainWindow):
         worker.timer.stop()
         thread.quit()
         thread.wait()
+
+    def handle_error(self, error: str):
+        QMessageBox.warning(
+            self,
+            "Failed to set status",
+            f"""teal.rpc encountered an exception while updating your status.
+
+{error}""",
+        )
 
 
 class TrayIcon(QSystemTrayIcon):

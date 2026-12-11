@@ -2,8 +2,9 @@ import datetime
 import traceback
 
 import requests
-from PySide6.QtCore import QObject, QTimer
+from PySide6.QtCore import QObject, QTimer, Signal
 from atproto_client import Client as ATPClient
+from atproto_client.exceptions import BadRequestError
 from pypresence import Presence, ActivityType
 
 headers = {
@@ -12,13 +13,19 @@ headers = {
 
 
 def get_playing_track(did: str, atp_client: ATPClient) -> dict:
-    status_record = atp_client.com.atproto.repo.get_record(
-        {
-            "repo": did,
-            "collection": "fm.teal.actor.status",
-            "rkey": "self",
-        }
-    )
+    try:
+        status_record = atp_client.com.atproto.repo.get_record(
+            {
+                "repo": did,
+                "collection": "fm.teal.actor.status",
+                "rkey": "self",
+            }
+        )
+    except BadRequestError as e:
+        if "Could not locate record" in str(e):
+            return {}
+
+        raise e
 
     result = dict(status_record.value)
 
@@ -52,13 +59,11 @@ def get_album_art_url(query: str) -> str:
 class RPCWorker(QObject):
     did: str
     atp_client: ATPClient
+    error = Signal(str)
+    rpc: Presence
 
     def __init__(self, interval: int, did: str, atp_client: ATPClient, parent=None):
         super().__init__(parent)
-
-        # Create Discord RPC client
-        self.RPC = Presence("1579285780591935648")
-        self.RPC.connect()
 
         self.did = did
         self.atp_client = atp_client
@@ -68,15 +73,21 @@ class RPCWorker(QObject):
         self.timer.timeout.connect(self.update_rpc)
         self.timer.start()
 
+    def safe_update_rpc(self):
+        try:
+            self.update_rpc()
+        except:
+            self.error.emit(traceback.format_exc())
+
     def update_rpc(self):
         track_dict = get_playing_track(self.did, self.atp_client)
         if not track_dict:
-            self.RPC.clear()
+            self.rpc.clear()
             return
 
         track = track_dict.get("trackName", "")
         if not track:
-            self.RPC.clear()
+            self.rpc.clear()
             return
 
         album = track_dict.get("releaseName", "")
@@ -98,15 +109,24 @@ class RPCWorker(QObject):
             try:
                 album_art_url = get_album_art_url(search_query)
             except:
+                # This is not essential, so we won't throw the user an error
+                # if we can't get the art
                 print(traceback.format_exc())
 
-        self.RPC.update(
-            activity_type=ActivityType.LISTENING,
-            name=main_artist if main_artist else "Unknown Artist",
-            details=track if track else "Unknown Track",
-            state=main_artist if main_artist else "Unknown Artist",
-            large_image=album_art_url,
-            large_text=album if album else "Unknown Album",
-            small_image="circle-play",
-            small_text="Playing",
-        )
+        if album_art_url:
+            self.rpc.update(
+                activity_type=ActivityType.LISTENING,
+                name=main_artist if main_artist else "Unknown Artist",
+                details=track if track else "Unknown Track",
+                state=main_artist if main_artist else "Unknown Artist",
+                large_image=album_art_url,
+                large_text=album if album else "Unknown Album",
+            )
+        else:
+            self.rpc.update(
+                activity_type=ActivityType.LISTENING,
+                name=main_artist if main_artist else "Unknown Artist",
+                details=track if track else "Unknown Track",
+                state=main_artist if main_artist else "Unknown Artist",
+                large_text=album if album else "Unknown Album",
+            )
