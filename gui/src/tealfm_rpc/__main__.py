@@ -38,7 +38,7 @@ import pathlib
 import platform
 import traceback
 
-file_path = pathlib.Path(__file__).parent
+file_path = pathlib.Path(__file__).parents[1]
 
 # Create ATProto client
 atp_client = ATPClient()
