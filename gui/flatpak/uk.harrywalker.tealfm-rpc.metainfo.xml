@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>uk.harrywalker.tealfm-rpc</id>
+
+  <name>teal.rpc</name>
+  <summary>teal.fm Discord RPC</summary>
+
+  <developer id="uk.harrywalker">
+    <name>Harry Walker</name>
+  </developer>
+
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <requires>
+    <internet>always</internet>
+  </requires>
+
+  <content_rating type="oars-1.1" />
+
+  <keywords>
+    <keyword>teal.fm</keyword>
+    <keyword>last.fm</keyword>
+    <keyword>Music</keyword>
+    <keyword>Discord</keyword>
+    <keyword>RPC</keyword>
+    <keyword>Discord RPC</keyword>
+  </keywords>
+
+  <description>
+    <p>
+      Display your current track from teal.fm as your Discord rich presence.
+    </p>
+  </description>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#16c7b5</color>
+    <color type="primary" scheme_preference="dark">#08322e</color>
+  </branding>
+
+  <launchable type="desktop-id">uk.harrywalker.tealfm-rpc.desktop</launchable>
+
+  <url type="bugtracker">https://github.com/hwalker56/tealfm-rpc/issues</url>
+  <url type="homepage">https://github.com/hwalker56/tealfm-rpc</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://github.com/hwalker56/tealfm-rpc/raw/main/gui/screenshots/settings.png?raw=true</image>
+      <caption>Settings</caption>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-12">
+      <url type="details">https://github.com/hwalker56/tealfm-rpc/releases/tag/v1.0.0</url>
+      <description>
+        <p>Release description:</p>
+        <ul>
+          <li>Initial release!</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>
+
