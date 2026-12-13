@@ -128,6 +128,7 @@ class MainWindow(QMainWindow):
 
         self.rpc_worker.moveToThread(self.rpc_thread)
         self.rpc_worker.error.connect(self.handle_error)
+        self.rpc_thread.started.connect(self.rpc_worker.safe_update_rpc)
 
         self.rpc_thread.start()
 
