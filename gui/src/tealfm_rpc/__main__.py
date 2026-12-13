@@ -37,6 +37,7 @@ from tealfm_rpc.modules import config
 import pathlib
 import platform
 import traceback
+import sys
 
 file_path = pathlib.Path(__file__).parent
 if "__compiled__" in globals():
@@ -118,11 +119,11 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(
                 self,
                 "Failed to connect to Discord client",
-                f"""teal.rpc failed to connect to your Discord client.
+                f"""teal.rpc failed to connect to your Discord client. Make sure Discord is running.
 
 {traceback.format_exc()}""",
             )
-            exit(1)
+            sys.exit(1)
 
         self.rpc_worker.rpc = rpc
 
