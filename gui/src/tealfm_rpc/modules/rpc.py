@@ -5,7 +5,7 @@ import requests
 from PySide6.QtCore import QObject, QTimer, Signal
 from atproto_client import Client as ATPClient
 from atproto_client.exceptions import BadRequestError
-from pypresence import Presence, ActivityType
+from pypresence import Presence, ActivityType, PipeClosed
 
 headers = {
     "user-agent": "tealfm-rpc",
@@ -76,6 +76,11 @@ class RPCWorker(QObject):
     def safe_update_rpc(self):
         try:
             self.update_rpc()
+        except PipeClosed:
+            try:
+                self.rpc.connect()
+            except:
+                self.error.emit("Connection to Discord client lost. Make sure Discord is running.")
         except:
             self.error.emit(traceback.format_exc())
 
