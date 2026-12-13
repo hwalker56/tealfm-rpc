@@ -21,7 +21,7 @@
 
 from PySide6.QtCore import QThread
 from atproto import Client as ATPClient, IdResolver
-from PySide6.QtGui import QIcon, QAction, QGuiApplication, Qt
+from PySide6.QtGui import QIcon, QAction, QGuiApplication, Qt, QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
     QSystemTrayIcon,
@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 )
 from pypresence import Presence
 
+from tealfm_rpc.modules.helpers import get_latest_version
 from tealfm_rpc.modules.rpc import RPCWorker
 from tealfm_rpc.ui.settings_window import Ui_MainWindow
 from tealfm_rpc.modules import config
@@ -53,6 +54,8 @@ did = ""
 handle = ""
 interval = -1
 
+version = "1.0.1"
+
 
 class MainWindow(QMainWindow):
     rpc_thread: QThread | None = None
@@ -67,7 +70,54 @@ class MainWindow(QMainWindow):
             QIcon(file_path.joinpath("assets/icon.png").resolve().as_posix())
         )
 
+        if (
+            "Nightly" not in version
+            and "RC" not in version
+            and not pathlib.Path("/.flatpak-info").exists()
+        ):
+            self.check_for_updates()
+
         self.ui.saveButton.clicked.connect(self.update_settings)
+
+    def check_for_updates(self):
+        try:
+            latest_version = get_latest_version()
+        except:
+            QMessageBox.warning(
+                self,
+                "Failed to check for updates",
+                f"""Failed to check for updates:
+
+{traceback.format_exc()}""",
+            )
+            return
+
+        latest_version_split = latest_version.split(".")
+        current_version_split = version.split(".")
+
+        to_update = False
+
+        for place in range(len(latest_version_split)):
+            if latest_version_split[place] > current_version_split[place]:
+                to_update = True
+                break
+            elif latest_version_split[place] < current_version_split[place]:
+                break
+
+        if to_update:
+            update = QMessageBox.question(
+                self,
+                "Update available",
+                f"""An update to teal.rpc is available. Would you like to update?
+
+Your version: {version}
+Latest version: {latest_version}""",
+            )
+            if update == QMessageBox.StandardButton.Yes:
+                QDesktopServices.openUrl(
+                    "https://github.com/hwalker56/tealfm-rpc/releases/latest"
+                )
+                sys.exit()
 
     def update_settings(self):
         global did, handle, interval
