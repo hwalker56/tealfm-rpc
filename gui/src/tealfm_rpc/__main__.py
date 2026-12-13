@@ -4,7 +4,7 @@
 #    nuitka-project: --macos-create-app-bundle
 #    nuitka-project: --macos-app-mode=ui-element
 #    nuitka-project: --macos-app-icon={MAIN_DIRECTORY}/assets/icon.png
-#    nuitka-project: --macos-app-version=1.0.0
+#    nuitka-project: --macos-app-version=1.1.0
 # nuitka-project-if: {OS} == "Windows":
 #    nuitka-project: --windows-icon-from-ico={MAIN_DIRECTORY}/assets/icon.png
 #    nuitka-project: --windows-console-mode=disable
@@ -13,7 +13,7 @@
 
 # These are standard options that are needed on all platforms.
 # nuitka-project: --include-data-file={MAIN_DIRECTORY}/assets/*.png=assets/
-# nuitka-project: --product-version=1.0.0
+# nuitka-project: --product-version=1.1.0
 # nuitka-project: --copyright="© 2026 Harry Walker. All rights reserved."
 # nuitka-project: --plugin-enable=pyside6
 # nuitka-project: --include-package=atproto_client
@@ -54,7 +54,7 @@ did = ""
 handle = ""
 interval = -1
 
-version = "1.0.1"
+version = "1.1.0"
 
 
 class MainWindow(QMainWindow):
