@@ -40,7 +40,7 @@ def get_playing_track(did: str, atp_client: ATPClient) -> dict:
     return item
 
 
-def get_album_art_url(query: str) -> str:
+def get_album_art_url_deezer(query: str) -> str:
     resp = requests.get(
         f"https://api.deezer.com/search/album?q={query}", headers=headers
     )
@@ -54,6 +54,18 @@ def get_album_art_url(query: str) -> str:
     top_result = dict(data[0])
 
     return top_result.get("cover_xl", "")
+
+
+def check_cover_art_archive(mbid: str) -> bool:
+    resp = requests.get(
+        f"https://coverartarchive.org/release/{mbid}/front-1200", headers=headers
+    )
+    try:
+        resp.raise_for_status()
+    except:
+        return False
+
+    return True
 
 
 class RPCWorker(QObject):
@@ -99,26 +111,28 @@ class RPCWorker(QObject):
 
         album = track_dict.get("releaseName", "")
         artists = track_dict.get("artists", [])
-
-        search_query = ""
         main_artist = ""
-        if not artists and album:
-            search_query = album
-        elif artists and album:
+        if artists:
             main_artist = dict(artists[0]).get("artistName", "")
-            if main_artist:
-                search_query = f"{album} - {main_artist}"
-            else:
-                search_query = album
 
+        mbid = track_dict.get("releaseMbId", "").removeprefix("mbid:")
         album_art_url = ""
-        if search_query:
-            try:
-                album_art_url = get_album_art_url(search_query)
-            except:
-                # This is not essential, so we won't throw the user an error
-                # if we can't get the art
-                print(traceback.format_exc())
+        if mbid and check_cover_art_archive(mbid):
+            album_art_url = f"https://coverartarchive.org/release/{mbid}/front-1200"
+        else:
+            search_query = ""
+            if not main_artist and album:
+                search_query = album
+            elif main_artist and album:
+                search_query = f"{album} - {main_artist}"
+
+            if search_query:
+                try:
+                    album_art_url = get_album_art_url_deezer(search_query)
+                except:
+                    # This is not essential, so we won't throw the user an error
+                    # if we can't get the art
+                    print(traceback.format_exc())
 
         if album_art_url:
             self.rpc.update(
