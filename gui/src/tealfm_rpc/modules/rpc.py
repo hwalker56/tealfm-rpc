@@ -70,7 +70,7 @@ class RPCWorker(QObject):
 
         self.timer = QTimer()
         self.timer.setInterval(1000 * interval)
-        self.timer.timeout.connect(self.update_rpc)
+        self.timer.timeout.connect(self.safe_update_rpc)
         self.timer.start()
 
     def safe_update_rpc(self):
