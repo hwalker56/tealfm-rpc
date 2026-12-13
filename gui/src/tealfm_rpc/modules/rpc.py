@@ -80,7 +80,9 @@ class RPCWorker(QObject):
             try:
                 self.rpc.connect()
             except:
-                self.error.emit("Connection to Discord client lost. Make sure Discord is running.")
+                self.error.emit(
+                    "Connection to Discord client lost. Make sure Discord is running."
+                )
         except:
             self.error.emit(traceback.format_exc())
 
